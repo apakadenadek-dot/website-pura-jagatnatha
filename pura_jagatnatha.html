@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pura Agung Jagatnatha Denpasar</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sky:#1B4E7A;
+  --sky2:#0D2E4E;
+  --sky-bright:#4A9FD4;
+  --sky-dim:rgba(74,159,212,0.28);
+  --white:#FFFFFF;
+  --cream:#F0F8FF;
+  --stone:#8BB4CE;
+  --gold:#E8C84A;
+  --gold-bright:#F5D55A;
+  --gold-dim:rgba(232,200,74,0.28);
+  --green:#2D6B3A;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Cormorant Garamond',Georgia,serif;background:var(--sky2);color:var(--cream);overflow-x:hidden;cursor:none}
+
+.cursor{position:fixed;width:10px;height:10px;border-radius:50%;background:var(--gold-bright);pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:difference;transition:transform 0.1s}
+.cursor-ring{position:fixed;width:34px;height:34px;border-radius:50%;border:1px solid rgba(74,159,212,0.55);pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all 0.15s ease}
+
+#particles{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0.4}
+
+.orb{position:fixed;border-radius:50%;pointer-events:none;z-index:0;filter:blur(80px)}
+.orb1{width:400px;height:400px;background:radial-gradient(circle,rgba(74,159,212,0.18),transparent);top:-100px;right:-100px;animation:orbf 10s ease-in-out infinite alternate}
+.orb2{width:320px;height:320px;background:radial-gradient(circle,rgba(232,200,74,0.12),transparent);bottom:-80px;left:-80px;animation:orbf 8s 2s ease-in-out infinite alternate}
+.orb3{width:250px;height:250px;background:radial-gradient(circle,rgba(27,78,122,0.3),transparent);top:40%;left:50%;animation:orbf 12s 1s ease-in-out infinite alternate}
+@keyframes orbf{from{transform:translateY(0) scale(1)}to{transform:translateY(-55px) scale(1.15)}}
+
+.gdots{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.gdot{position:absolute;border-radius:50%;background:var(--sky-bright);opacity:0;animation:gdotF linear infinite}
+@keyframes gdotF{0%{opacity:0;transform:translateY(100vh)}10%{opacity:0.4}90%{opacity:0.15}100%{opacity:0;transform:translateY(-30px)}}
+
+.topbar{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;padding:8px 14px;gap:12px;
+  background:rgba(5,15,30,0.94);backdrop-filter:blur(22px);
+  border-bottom:1px solid rgba(74,159,212,0.22);
+}
+.school-logo{
+  width:40px;height:40px;border-radius:50%;overflow:hidden;flex-shrink:0;
+  border:2px solid rgba(74,159,212,0.7);
+  box-shadow:0 0 0 0 rgba(74,159,212,0.4);
+  animation:logoPulse 2.5s ease-in-out infinite;
+  background:linear-gradient(135deg,#1B4E7A,#0D2E4E);
+  display:flex;align-items:center;justify-content:center;
+}
+.school-logo img{width:100%;height:100%;object-fit:cover;display:block}
+.school-logo-fallback{font-family:'Cinzel',serif;font-size:11px;color:var(--gold-bright);font-weight:700}
+@keyframes logoPulse{
+  0%,100%{box-shadow:0 0 8px rgba(74,159,212,0.3),0 0 0 0 rgba(74,159,212,0.3)}
+  50%{box-shadow:0 0 22px rgba(74,159,212,0.7),0 0 0 6px rgba(74,159,212,0.05)}
+}
+.school-name{
+  font-family:'Cinzel',serif;font-size:10.5px;letter-spacing:1.4px;
+  color:var(--sky-bright);white-space:nowrap;overflow:hidden;
+  width:0;opacity:0;border-right:1.5px solid var(--sky-bright);padding-right:3px;
+  animation:typeOut 2s 0.6s cubic-bezier(0.4,0,0.2,1) forwards;
+}
+@keyframes typeOut{
+  0%{width:0;opacity:1}
+  85%{width:230px;opacity:1;border-right-color:var(--sky-bright)}
+  100%{width:230px;opacity:1;border-right-color:transparent}
+}
+.topbar-right{margin-left:auto;display:flex;align-items:center;gap:6px}
+.live-dot{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 8px rgba(74,222,128,0.6);animation:blink 1.5s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+.live-txt{font-family:'Cinzel',serif;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--sky-bright)}
+
+.hero{position:relative;width:100%;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;padding-top:56px}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;animation:hzoom 22s ease-in-out infinite alternate;filter:contrast(1.08) saturate(1.1) brightness(0.92)}
+@keyframes hzoom{from{transform:scale(1)}to{transform:scale(1.07) translateX(-8px)}}
+.hero-ov{
+  position:absolute;inset:0;
+  background:linear-gradient(175deg,rgba(5,15,30,0.4) 0%,rgba(13,46,78,0.2) 35%,rgba(5,15,30,0.68) 62%,rgba(5,15,30,0.97) 100%);
+}
+.scanlines{position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.02) 2px,rgba(0,0,0,0.02) 4px);pointer-events:none}
+
+.ray{position:absolute;top:0;width:1px;background:linear-gradient(to bottom,rgba(255,255,255,0.2),transparent);pointer-events:none;animation:rayP 5s ease-in-out infinite}
+.r1{left:18%;height:65%;animation-delay:0s}.r2{left:48%;height:85%;animation-delay:2s}.r3{left:72%;height:55%;animation-delay:4s}
+@keyframes rayP{0%,100%{opacity:0;transform:scaleX(1)}50%{opacity:1;transform:scaleX(3)}}
+
+.hero-content{position:relative;z-index:2;padding:0 24px 50px}
+.hero-eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:14px;animation:slR 1s 0.2s ease both}
+@keyframes slR{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:translateX(0)}}
+.h-eline{flex:1;height:0.5px;background:linear-gradient(to right,var(--sky-bright),transparent)}
+.h-elabel{font-family:'Cinzel',serif;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--sky-bright)}
+.hero-h1{
+  font-family:'Cinzel',serif;font-size:42px;font-weight:900;line-height:1.1;margin-bottom:8px;
+  animation:hTitle 1.1s 0.5s cubic-bezier(0.16,1,0.3,1) both;
+}
+@keyframes hTitle{from{opacity:0;transform:translateY(48px) skewY(2deg)}to{opacity:1;transform:translateY(0) skewY(0)}}
+.hw-solid{color:#FFFFFF;text-shadow:0 2px 30px rgba(74,159,212,0.6)}
+.hw-outline{color:transparent;-webkit-text-stroke:1.5px var(--gold-bright);text-shadow:0 0 40px rgba(232,200,74,0.4)}
+.hero-sub{font-size:17px;font-style:italic;font-weight:300;color:rgba(240,248,255,0.7);margin-bottom:28px;animation:fuP 1s 0.9s ease both}
+@keyframes fuP{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(74,159,212,0.2);border:1px solid rgba(74,159,212,0.3);border-radius:14px;overflow:hidden;backdrop-filter:blur(16px);animation:fuP 1s 1.1s ease both}
+.sc{background:rgba(5,15,30,0.82);padding:15px 8px;text-align:center;position:relative}
+.sc::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(74,159,212,0.06),transparent)}
+.sn{font-family:'Cinzel',serif;font-size:19px;font-weight:700;color:var(--gold-bright);display:block;animation:scU 1.5s 1.6s ease both}
+@keyframes scU{from{opacity:0;transform:scale(0.6)}to{opacity:1;transform:scale(1)}}
+.sl{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--stone);display:block;margin-top:3px}
+
+.nav-wrap{position:sticky;top:54px;z-index:150;background:rgba(5,15,30,0.97);backdrop-filter:blur(22px);border-bottom:1px solid rgba(74,159,212,0.15)}
+.nav-inner{display:flex;overflow-x:auto;scrollbar-width:none;padding:0 8px}
+.nav-inner::-webkit-scrollbar{display:none}
+.nav-item{
+  flex-shrink:0;padding:14px 18px;font-family:'Cinzel',serif;font-size:10.5px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--stone);cursor:pointer;border-bottom:2px solid transparent;transition:all 0.3s;white-space:nowrap;position:relative;
+}
+.nav-item::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:2px;background:linear-gradient(to right,transparent,var(--sky-bright),transparent);transform:scaleX(0);transition:transform 0.35s}
+.nav-item.active{color:var(--sky-bright)}.nav-item.active::after{transform:scaleX(1)}
+.nav-item:hover{color:var(--gold)}
+
+main{
+  position:relative;
+  background:
+    linear-gradient(to bottom, rgba(5,15,30,0.96) 0%, rgba(13,46,78,0.94) 50%, rgba(5,15,30,0.97) 100%),
+    url("jagat.jpeg") center/cover fixed;
+}
+main::before{
+  content:'';position:absolute;inset:0;
+  background:url("jagat.jpeg") center/cover fixed;
+  opacity:0.07;z-index:0;
+}
+main > *{position:relative;z-index:1}
+
+.tab-section{display:none;animation:tabIn 0.55s ease both}
+.tab-section.active{display:block}
+@keyframes tabIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+
+.sec-header{padding:42px 24px 0;margin-bottom:30px}
+.sec-kicker{font-family:'Cinzel',serif;font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--sky-bright);display:flex;align-items:center;gap:10px;margin-bottom:13px}
+.sec-kicker::after{content:'';flex:1;height:0.5px;background:linear-gradient(to right,var(--sky-dim),transparent)}
+.sec-h2{font-family:'Cinzel',serif;font-size:30px;font-weight:700;line-height:1.2;color:#FFFFFF}
+.sec-h2 em{font-style:normal;color:var(--gold-bright)}
+.gold-bar{width:0;height:3px;margin-top:14px;background:linear-gradient(to right,var(--sky-bright),var(--sky-dim));border-radius:2px;animation:gbar 0.9s 0.15s ease forwards}
+@keyframes gbar{to{width:55px}}
+
+.prose{padding:0 24px;margin-bottom:22px}
+.prose p{font-size:16.5px;line-height:1.9;color:rgba(240,248,255,0.72);font-weight:300}
+.prose p strong{color:var(--gold-bright);font-weight:500}
+
+.ornadiv{display:flex;align-items:center;gap:14px;padding:4px 24px 22px}
+.ornadiv::before,.ornadiv::after{content:'';flex:1;height:0.5px;background:linear-gradient(to right,transparent,rgba(74,159,212,0.4),transparent)}
+.ornadiv span{font-size:17px;color:var(--sky-bright);animation:spin 9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.timeline{padding:0 24px;margin-bottom:40px}
+.tl-item{display:flex;gap:18px;position:relative;margin-bottom:0}
+.tl-item:not(:last-child)::after{content:'';position:absolute;left:20px;top:46px;bottom:0;width:1px;background:linear-gradient(to bottom,rgba(74,159,212,0.4),rgba(74,159,212,0.02))}
+.tl-icon{
+  flex-shrink:0;width:40px;height:40px;border-radius:50%;background:rgba(13,46,78,0.9);
+  border:1.5px solid var(--sky-bright);display:flex;align-items:center;justify-content:center;
+  font-family:'Cinzel',serif;font-size:13px;font-weight:700;color:var(--sky-bright);
+  margin-top:4px;position:relative;z-index:1;animation:tlPulse 3s ease-in-out infinite;
+}
+.tl-item:nth-child(2) .tl-icon{animation-delay:0.6s}
+.tl-item:nth-child(3) .tl-icon{animation-delay:1.2s}
+.tl-item:nth-child(4) .tl-icon{animation-delay:1.8s}
+@keyframes tlPulse{0%,100%{box-shadow:0 0 8px rgba(74,159,212,0.2)}50%{box-shadow:0 0 26px rgba(74,159,212,0.6),0 0 0 4px rgba(74,159,212,0.08)}}
+.tl-body{padding-bottom:30px;flex:1}
+.tl-era{font-family:'Cinzel',serif;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--sky-bright);display:block;margin-bottom:5px}
+.tl-body h4{font-family:'Cinzel',serif;font-size:16px;font-weight:600;color:#FFFFFF;margin-bottom:7px}
+.tl-body p{font-size:14.5px;line-height:1.75;color:rgba(240,248,255,0.62);font-weight:300}
+
+.cards-grid{padding:0 24px;display:flex;flex-direction:column;gap:13px;margin-bottom:40px}
+.glow-card{
+  background:linear-gradient(135deg,rgba(13,46,78,0.97),rgba(5,20,40,0.99));
+  border:1px solid rgba(74,159,212,0.18);border-radius:16px;padding:22px;
+  position:relative;overflow:hidden;transition:all 0.4s cubic-bezier(0.4,0,0.2,1);
+}
+.glow-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(74,159,212,0.55),transparent)}
+.glow-card::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(74,159,212,0.06),transparent);opacity:0;transition:opacity 0.4s}
+.glow-card:hover{border-color:rgba(74,159,212,0.5);transform:translateY(-4px);box-shadow:0 24px 55px rgba(0,0,0,0.5),0 0 35px rgba(74,159,212,0.12)}
+.glow-card:hover::after{opacity:1}
+.c-icon{width:48px;height:48px;border-radius:12px;background:rgba(74,159,212,0.1);border:1px solid rgba(74,159,212,0.25);display:flex;align-items:center;justify-content:center;margin-bottom:14px;transition:all 0.3s}
+.glow-card:hover .c-icon{background:rgba(74,159,212,0.22);box-shadow:0 0 22px rgba(74,159,212,0.35)}
+.c-icon svg{width:22px;height:22px;stroke:var(--sky-bright);stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.glow-card h4{font-family:'Cinzel',serif;font-size:16px;font-weight:600;color:#FFFFFF;margin-bottom:8px}
+.glow-card p{font-size:14.5px;line-height:1.7;color:rgba(240,248,255,0.63);font-weight:300}
+
+.hari-wrap{padding:0 24px;margin-bottom:30px}
+.hari-lbl{font-family:'Cinzel',serif;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--sky-bright);margin-bottom:14px;display:block}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{padding:9px 17px;border:1px solid rgba(74,159,212,0.38);border-radius:40px;font-size:14px;color:var(--sky-bright);background:rgba(74,159,212,0.08);font-style:italic;cursor:default;transition:all 0.3s;animation:pillIn 0.5s ease both}
+.pill:hover{background:rgba(74,159,212,0.2);transform:scale(1.06);box-shadow:0 0 22px rgba(74,159,212,0.28)}
+.pill:nth-child(1){animation-delay:.05s}.pill:nth-child(2){animation-delay:.1s}.pill:nth-child(3){animation-delay:.15s}.pill:nth-child(4){animation-delay:.2s}.pill:nth-child(5){animation-delay:.25s}.pill:nth-child(6){animation-delay:.3s}
+@keyframes pillIn{from{opacity:0;transform:scale(0.75)}to{opacity:1;transform:scale(1)}}
+
+.arsit-wrap{margin:0 24px 18px;border-radius:16px;overflow:hidden;position:relative;height:240px;border:1px solid rgba(74,159,212,0.3);box-shadow:0 30px 70px rgba(0,0,0,0.55)}
+.arsit-wrap img{width:100%;height:100%;object-fit:cover;object-position:center 25%;filter:contrast(1.06) saturate(1.1);transition:transform 6s ease}
+.arsit-wrap:hover img{transform:scale(1.05)}
+.arsit-caption{position:absolute;bottom:0;left:0;right:0;padding:10px 16px;background:linear-gradient(transparent,rgba(5,15,30,0.9));font-size:12px;font-style:italic;color:var(--stone)}
+
+.loc-card{margin:0 24px 40px;border-radius:14px;background:rgba(45,107,58,0.12);border:1px solid rgba(74,184,79,0.3);padding:18px 20px;display:flex;align-items:flex-start;gap:14px;transition:all 0.3s}
+.loc-card:hover{background:rgba(45,107,58,0.22);box-shadow:0 0 35px rgba(45,107,58,0.2)}
+.loc-pin{width:40px;height:40px;border-radius:50%;background:rgba(74,184,79,0.15);display:flex;align-items:center;justify-content:center;flex-shrink:0;animation:ping 2.2s ease-in-out infinite}
+@keyframes ping{0%,100%{box-shadow:0 0 0 0 rgba(74,184,79,0.4)}60%{box-shadow:0 0 0 14px rgba(74,184,79,0)}}
+.loc-pin svg{width:18px;height:18px;stroke:#7BBD4F;stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.loc-card h4{font-family:'Cinzel',serif;font-size:15px;color:#FFFFFF;margin-bottom:5px}
+.loc-card p{font-size:13px;color:rgba(240,248,255,0.58);line-height:1.65;font-weight:300}
+
+.team-quote{margin:0 24px 26px;padding:20px;border-left:2px solid var(--sky-bright);background:rgba(74,159,212,0.05);border-radius:0 12px 12px 0}
+.team-quote p{font-size:16.5px;font-style:italic;font-weight:300;color:rgba(240,248,255,0.72);line-height:1.8}
+
+.team-list{padding:0 24px;display:flex;flex-direction:column;gap:15px;margin-bottom:36px}
+.team-card{
+  background:linear-gradient(135deg,rgba(13,46,78,0.98),rgba(5,20,40,0.99));
+  border:1px solid rgba(74,159,212,0.16);border-radius:18px;padding:20px;
+  display:flex;gap:18px;position:relative;overflow:hidden;
+  transition:all 0.4s cubic-bezier(0.4,0,0.2,1);
+  animation:tcIn 0.6s ease both;
+}
+.team-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(74,159,212,0.42),transparent)}
+.team-card::after{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(to bottom,transparent,var(--sky-bright),transparent);opacity:0;transition:opacity 0.4s}
+.team-card:hover{transform:translateX(8px);border-color:rgba(74,159,212,0.42);box-shadow:0 20px 50px rgba(0,0,0,0.45),-8px 0 28px rgba(74,159,212,0.14)}
+.team-card:hover::after{opacity:1}
+.team-card:nth-child(1){animation-delay:.04s}.team-card:nth-child(2){animation-delay:.09s}.team-card:nth-child(3){animation-delay:.14s}.team-card:nth-child(4){animation-delay:.19s}.team-card:nth-child(5){animation-delay:.24s}
+@keyframes tcIn{from{opacity:0;transform:translateX(-32px)}to{opacity:1;transform:translateX(0)}}
+
+.av-ring{
+  width:62px;height:62px;border-radius:50%;padding:2.5px;flex-shrink:0;
+  border:2px solid rgba(74,159,212,0.55);
+  animation:avSpin 10s linear infinite;
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#1B4E7A,#0D2E4E);
+}
+@keyframes avSpin{from{border-color:rgba(74,159,212,0.6) rgba(74,159,212,0.12) rgba(74,159,212,0.6) rgba(74,159,212,0.12)}to{border-color:rgba(74,159,212,0.12) rgba(74,159,212,0.6) rgba(74,159,212,0.12) rgba(74,159,212,0.6)}}
+.av-inner{
+  width:100%;height:100%;border-radius:50%;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+.av-inner img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.av-fallback{font-family:'Cinzel',serif;font-size:14px;font-weight:700;color:var(--sky-bright)}
+
+.ti{flex:1}
+.ti h4{font-family:'Cinzel',serif;font-size:15.5px;font-weight:600;color:#FFFFFF;margin-bottom:4px}
+.ti-role{font-family:'Cinzel',serif;font-size:8.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--sky-bright);display:block;margin-bottom:6px}
+.ti-desc{font-size:13px;color:rgba(240,248,255,0.58);line-height:1.6;font-style:italic;font-weight:300}
+.tc-num{position:absolute;bottom:12px;right:16px;font-family:'Cinzel',serif;font-size:48px;font-weight:900;color:rgba(74,159,212,0.05);line-height:1}
+
+/* ═══════════════════════════════════════════
+   VIDEO TEAM SECTION
+═══════════════════════════════════════════ */
+
+.video-section-wrap {
+  padding: 0 24px 48px;
+}
+
+.video-section-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.video-section-header .vs-kicker {
+  font-family: 'Cinzel', serif;
+  font-size: 9px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+}
+
+.video-section-header::before {
+  content: '';
+  height: 0.5px;
+  flex: 1;
+  background: linear-gradient(to left, rgba(232,200,74,0.3), transparent);
+}
+
+.video-section-header::after {
+  content: '';
+  height: 0.5px;
+  flex: 1;
+  background: linear-gradient(to right, rgba(232,200,74,0.3), transparent);
+}
+
+/* Main featured video */
+.video-featured {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(232,200,74,0.25);
+  box-shadow: 0 30px 80px rgba(0,0,0,0.6), 0 0 40px rgba(232,200,74,0.08);
+  background: #000;
+  margin-bottom: 14px;
+  transition: box-shadow 0.4s ease;
+}
+.video-featured:hover {
+  box-shadow: 0 35px 90px rgba(0,0,0,0.65), 0 0 60px rgba(232,200,74,0.15);
+}
+
+.video-featured video {
+  width: 100%;
+  display: block;
+  max-height: 400px;
+  object-fit: cover;
+  border-radius: 17px 17px 0 0;
+  /* FIX: video element itself tidak meng-intercept klik ke play button */
+  cursor: pointer;
+}
+
+/* Gold scan line on top */
+.video-featured::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold-bright), transparent);
+  z-index: 5;
+  pointer-events: none;
+  animation: vscan 3s ease-in-out infinite;
+}
+@keyframes vscan {
+  0%,100% { opacity: 0.4; transform: scaleX(0.6); }
+  50% { opacity: 1; transform: scaleX(1); }
+}
+
+/* Overlay info (selalu tampil saat paused, fade saat playing) */
+.video-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(5,15,30,0.15) 0%,
+    transparent 40%,
+    transparent 55%,
+    rgba(5,15,30,0.85) 100%
+  );
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 16px;
+  /* FIX: pointer-events none agar tidak menghalangi klik ke video/play-btn */
+  pointer-events: none;
+  z-index: 3;
+  opacity: 1;
+  transition: opacity 0.4s;
+}
+.video-featured.playing .video-overlay {
+  opacity: 0;
+}
+.video-featured.playing:hover .video-overlay {
+  opacity: 1;
+}
+
+.vo-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.vo-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(5,15,30,0.7);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(232,200,74,0.35);
+  border-radius: 20px;
+  padding: 5px 12px;
+}
+.vo-badge-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--gold-bright);
+  animation: blink 1.5s ease-in-out infinite;
+}
+.vo-badge-txt {
+  font-family: 'Cinzel', serif;
+  font-size: 8px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+}
+
+.vo-bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.vo-info h4 {
+  font-family: 'Cinzel', serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 4px;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.7);
+}
+
+.vo-info p {
+  font-size: 12px;
+  color: rgba(240,248,255,0.65);
+  font-style: italic;
+  font-weight: 300;
+}
+
+/* ── PLAY BUTTON OVERLAY ──
+   FIX: Dipindahkan keluar dari .video-overlay agar pointer-events bisa aktif
+   dan tidak terpengaruh opacity fade dari parent overlay.
+*/
+.play-btn-wrap {
+  position: absolute;
+  /* Menutupi area video saja (di atas video, di bawah controls bar) */
+  top: 0;
+  left: 0;
+  right: 0;
+  /* Sisakan ruang untuk controls bar di bawah */
+  bottom: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 6;          /* di atas overlay (z:3) dan gold bar (z:5) */
+  pointer-events: all; /* FIX: selalu bisa diklik */
+  cursor: pointer;
+  transition: opacity 0.3s;
+}
+
+/* Sembunyikan play-btn-wrap saat playing, tampilkan lagi saat hover */
+.video-featured.playing .play-btn-wrap {
+  opacity: 0;
+  pointer-events: none;
+}
+.video-featured.playing:hover .play-btn-wrap {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.play-btn {
+  width: 72px; height: 72px;
+  border-radius: 50%;
+  background: rgba(232,200,74,0.12);
+  border: 2px solid rgba(232,200,74,0.7);
+  backdrop-filter: blur(12px);
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+  animation: playPulse 2.5s ease-in-out infinite;
+  position: relative;
+}
+.play-btn-wrap:hover .play-btn {
+  background: rgba(232,200,74,0.3);
+  transform: scale(1.12);
+  box-shadow: 0 0 50px rgba(232,200,74,0.4);
+}
+@keyframes playPulse {
+  0%,100% { box-shadow: 0 0 0 0 rgba(232,200,74,0.35), 0 0 20px rgba(232,200,74,0.1); }
+  50% { box-shadow: 0 0 0 16px rgba(232,200,74,0), 0 0 40px rgba(232,200,74,0.25); }
+}
+
+.play-btn svg {
+  width: 28px; height: 28px;
+  fill: var(--gold-bright);
+  margin-left: 4px;
+  filter: drop-shadow(0 0 8px rgba(232,200,74,0.6));
+  pointer-events: none;
+}
+
+/* Controls bar */
+.video-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  background: rgba(5,15,30,0.95);
+  border-top: 1px solid rgba(232,200,74,0.15);
+  backdrop-filter: blur(12px);
+  position: relative;
+  z-index: 7; /* FIX: di atas play-btn-wrap agar controls selalu bisa diklik */
+}
+
+.vc-btn {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  background: rgba(74,159,212,0.1);
+  border: 1px solid rgba(74,159,212,0.25);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  transition: all 0.25s;
+  flex-shrink: 0;
+}
+.vc-btn:hover {
+  background: rgba(74,159,212,0.25);
+  border-color: rgba(74,159,212,0.6);
+  box-shadow: 0 0 14px rgba(74,159,212,0.3);
+}
+.vc-btn svg {
+  width: 14px; height: 14px;
+  stroke: var(--sky-bright);
+  stroke-width: 1.8;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.vc-btn.active svg { fill: var(--sky-bright); }
+
+/* Progress bar */
+.vc-progress-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.vc-progress {
+  width: 100%;
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(74,159,212,0.15);
+  position: relative;
+  cursor: pointer;
+  overflow: hidden;
+}
+.vc-progress-fill {
+  height: 100%;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--sky-bright), var(--gold-bright));
+  width: 0%;
+  transition: width 0.1s linear;
+  position: relative;
+  pointer-events: none;
+}
+.vc-progress-fill::after {
+  content: '';
+  position: absolute;
+  right: 0; top: 50%;
+  transform: translateY(-50%);
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--gold-bright);
+  box-shadow: 0 0 8px rgba(232,200,74,0.7);
+}
+.vc-time {
+  font-family: 'Cinzel', serif;
+  font-size: 8px;
+  letter-spacing: 1px;
+  color: var(--stone);
+}
+
+/* Volume slider */
+.vc-vol {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.vc-vol-slider {
+  -webkit-appearance: none;
+  width: 54px; height: 3px;
+  border-radius: 2px;
+  background: rgba(74,159,212,0.2);
+  outline: none;
+  cursor: pointer;
+}
+.vc-vol-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--sky-bright);
+  cursor: pointer;
+  box-shadow: 0 0 6px rgba(74,159,212,0.5);
+}
+
+/* Fullscreen btn */
+.vc-fs {
+  font-family: 'Cinzel', serif;
+  font-size: 8px;
+  letter-spacing: 1px;
+  color: var(--stone);
+  cursor: pointer;
+  padding: 4px 8px;
+  border: 1px solid rgba(74,159,212,0.2);
+  border-radius: 6px;
+  transition: all 0.25s;
+  flex-shrink: 0;
+  user-select: none;
+}
+.vc-fs:hover {
+  color: var(--sky-bright);
+  border-color: var(--sky-bright);
+}
+
+/* Thumbnail grid for multiple videos */
+.video-thumbs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 12px;
+}
+.vthumb {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(74,159,212,0.18);
+  position: relative;
+  cursor: pointer;
+  transition: all 0.3s;
+  background: rgba(5,15,30,0.9);
+  aspect-ratio: 16/9;
+}
+.vthumb:hover {
+  border-color: rgba(232,200,74,0.45);
+  transform: scale(1.03);
+  box-shadow: 0 12px 35px rgba(0,0,0,0.5), 0 0 20px rgba(232,200,74,0.12);
+}
+.vthumb video {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.vthumb-ov {
+  position: absolute;
+  inset: 0;
+  background: rgba(5,15,30,0.38);
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.3s;
+  pointer-events: none;
+}
+.vthumb:hover .vthumb-ov { background: rgba(5,15,30,0.15); }
+.vthumb-play {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: rgba(232,200,74,0.2);
+  border: 1.5px solid rgba(232,200,74,0.7);
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.3s;
+}
+.vthumb:hover .vthumb-play {
+  background: rgba(232,200,74,0.4);
+  box-shadow: 0 0 20px rgba(232,200,74,0.4);
+}
+.vthumb-play svg { width: 14px; height: 14px; fill: var(--gold-bright); margin-left: 2px; pointer-events: none; }
+
+.vthumb-label {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 6px 8px;
+  background: linear-gradient(transparent, rgba(5,15,30,0.9));
+  font-family: 'Cinzel', serif;
+  font-size: 8.5px;
+  letter-spacing: 1px;
+  color: var(--stone);
+  text-align: center;
+  pointer-events: none;
+}
+
+.reveal{opacity:0;transform:translateY(26px);transition:opacity 0.8s ease,transform 0.8s cubic-bezier(0.16,1,0.3,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-l{opacity:0;transform:translateX(-26px);transition:opacity 0.8s ease,transform 0.8s cubic-bezier(0.16,1,0.3,1)}
+.reveal-l.visible{opacity:1;transform:translateX(0)}
+
+.footer{background:rgba(3,10,22,0.99);border-top:1px solid rgba(74,159,212,0.15);padding:48px 24px 64px;text-align:center}
+.f-logo-wrap{display:flex;justify-content:center;margin-bottom:20px}
+.f-logo{
+  width:66px;height:66px;border-radius:50%;overflow:hidden;
+  border:2px solid rgba(74,159,212,0.45);
+  box-shadow:0 0 0 0 rgba(74,159,212,0.3);
+  animation:flogoPing 3s ease-in-out infinite;
+  background:linear-gradient(135deg,#1B4E7A,#0D2E4E);
+  display:flex;align-items:center;justify-content:center;
+}
+@keyframes flogoPing{0%,100%{box-shadow:0 0 18px rgba(74,159,212,0.25),0 0 0 0 rgba(74,159,212,0.2)}50%{box-shadow:0 0 32px rgba(74,159,212,0.55),0 0 0 10px rgba(74,159,212,0)}}
+.f-logo img{width:100%;height:100%;object-fit:cover}
+.f-logo-txt{font-family:'Cinzel',serif;font-size:12px;color:var(--sky-bright);font-weight:700}
+.f-om{font-family:'Cinzel',serif;font-size:20px;font-weight:600;color:var(--gold-bright);margin-bottom:5px;animation:shimmer 3s ease-in-out infinite}
+@keyframes shimmer{0%,100%{opacity:1;text-shadow:0 0 0 transparent}50%{opacity:0.8;text-shadow:0 0 20px rgba(232,200,74,0.55)}}
+.f-shanti{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--stone);margin-bottom:24px}
+.f-rule{width:100px;height:0.5px;margin:0 auto 22px;background:linear-gradient(to right,transparent,var(--sky-bright),transparent)}
+.f-info{font-size:13.5px;color:rgba(139,180,206,0.75);line-height:2.1;font-style:italic}
+.f-info strong{color:var(--stone);font-weight:500;font-style:normal}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cur"></div>
+<div class="cursor-ring" id="curR"></div>
+<div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div>
+<div class="gdots" id="gdots"></div>
+<canvas id="particles"></canvas>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="school-logo">
+    <img src="TI NI BOSQ.jpg" alt="Logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+    <span class="school-logo-fallback" style="display:none">SMK</span>
+  </div>
+  <span class="school-name">SMK TI Bali Global Denpasar</span>
+  <div class="topbar-right">
+    <div class="live-dot"></div>
+    <span class="live-txt">Live</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <img src="jagat.jpeg" alt="Pura Agung Jagatnatha" class="hero-img" onerror="this.style.background='linear-gradient(135deg,#1B4E7A,#0D2E4E)'">
+  <div class="hero-ov"></div>
+  <div class="scanlines"></div>
+  <div class="ray r1"></div><div class="ray r2"></div><div class="ray r3"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <div class="h-eline"></div>
+      <span class="h-elabel">Warisan Suci · Denpasar · Bali</span>
+      <div class="h-eline"></div>
+    </div>
+    <h1 class="hero-h1">
+      <span class="hw-solid">Pura Agung</span><br>
+      <span class="hw-outline">Jagatnatha</span>
+    </h1>
+    <p class="hero-sub">Pusatnya Alam Semesta — Singgasana Sang Hyang Widhi Wasa</p>
+    <div class="hero-stats">
+      <div class="sc"><span class="sn">1953</span><span class="sl">Didirikan</span></div>
+      <div class="sc"><span class="sn">Pura ini menonjolkan Padmasana setinggi 15 meter. </span><span class="sl">pelinggih</span></div>
+      <div class="sc"><span class="sn">∞</span><span class="sl">Sakralitas</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- NAV -->
+<div class="nav-wrap">
+  <div class="nav-inner">
+    <div class="nav-item active" data-tab="sejarah">Sejarah</div>
+    <div class="nav-item" data-tab="arsitektur">Arsitektur</div>
+    <div class="nav-item" data-tab="ritual">Ritual</div>
+    <div class="nav-item" data-tab="lokasi">Lokasi</div>
+    <div class="nav-item" data-tab="tim">Tim</div>
+  </div>
+</div>
+
+<main>
+
+  <!-- TAB: SEJARAH -->
+  <section class="tab-section active" id="tab-sejarah">
+    <div class="sec-header reveal">
+      <div class="sec-kicker">Asal Usul Sejarah</div>
+      <h2 class="sec-h2">Jejak <em>Waktu</em> yang Kekal</h2>
+      <div class="gold-bar"></div>
+    </div>
+    <div class="prose reveal">
+      <p>Pura Agung Jagatnatha berdiri megah di jantung kota <strong>Denpasar</strong>, sebagai manifestasi spiritual tertinggi masyarakat Hindu Bali. Dibangun pada tahun <strong>1953</strong>, pura ini didedikasikan kepada <strong>Sang Hyang Widhi Wasa</strong> — Tuhan Yang Maha Esa dalam kepercayaan Hindu Dharma.</p>
+    </div>
+    <div class="timeline reveal">
+      <div class="tl-item">
+        <div class="tl-icon">I</div>
+        <div class="tl-body">
+          <span class="tl-era">Era Pendirian · 1953</span>
+          <h4>Lahirnya Pusat Spiritual</h4>
+          <p>Pura diresmikan sebagai pusat keagamaan Hindu di ibu kota Provinsi Bali, menandai babak baru spiritualitas urban.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-icon">II</div>
+        <div class="tl-body">
+          <span class="tl-era">Pengembangan · 1970an</span>
+          <h4>Renovasi Besar & Perluasan</h4>
+          <p>Struktur pura diperkuat dan diperluas, dengan penambahan elemen arsitektural yang mempertegas konsep Tri Mandala.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-icon">III</div>
+        <div class="tl-body">
+          <span class="tl-era">Era Modern · 2000an</span>
+          <h4>Warisan Budaya Nasional</h4>
+          <p>Pura diakui sebagai warisan budaya tak ternilai, menjadi destinasi wisata spiritual internasional yang disegani.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-icon">IV</div>
+        <div class="tl-body">
+          <span class="tl-era">Kini · 2026</span>
+          <h4>Pusat Kehidupan Beragama</h4>
+          <p>Hingga hari ini, Pura Jagatnatha tetap berdenyut sebagai jantung kehidupan keagamaan masyarakat Hindu Denpasar.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB: ARSITEKTUR -->
+  <section class="tab-section" id="tab-arsitektur">
+    <div class="sec-header reveal">
+      <div class="sec-kicker">Keagungan Bangunan</div>
+      <h2 class="sec-h2">Arsitektur <em>Sakral</em></h2>
+      <div class="gold-bar"></div>
+    </div>
+    <div class="cards-grid">
+      <div class="glow-card reveal">
+        <div class="c-icon"><svg viewBox="0 0 24 24"><polygon points="12,2 15,9 22,9 16,14 18,21 12,17 6,21 8,14 2,9 9,9"/></svg></div>
+        <h4>Padmasana Agung</h4>
+        <p>Singgasana teratai yang menjulang setinggi 27 meter, diukir dari batu padas putih sebagai perwujudan alam semesta tiga lapis: Bhur, Bwah, dan Swah.</p>
+      </div>
+      <div class="glow-card reveal">
+        <div class="c-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>
+        <h4>Tri Mandala</h4>
+        <p>Tata ruang sakral terbagi tiga zona: Nista Mandala (luar), Madya Mandala (tengah), dan Utama Mandala (dalam) — cerminan kosmologi Hindu Bali.</p>
+      </div>
+      <div class="glow-card reveal">
+        <div class="c-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></div>
+        <h4>Relief & Ukiran</h4>
+        <p>Dinding candi dihias relief kosmologi Bali yang menggambarkan kisah Mahabharata, Ramayana, dan mitologi penciptaan alam semesta.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB: RITUAL -->
+  <section class="tab-section" id="tab-ritual">
+    <div class="sec-header reveal">
+      <div class="sec-kicker">Kehidupan Spiritual</div>
+      <h2 class="sec-h2">Ritual & <em>Upacara</em></h2>
+      <div class="gold-bar"></div>
+    </div>
+    <div class="prose reveal">
+      <p>Setiap <strong>Purnama dan Tilem</strong>, ribuan umat Hindu memadati Pura Jagatnatha untuk persembahyangan. Pura ini adalah denyut spiritual kota Denpasar, tempat manusia berdialog dengan Sang Pencipta.</p>
+    </div>
+    <div class="ornadiv"><span>✦</span></div>
+    <div class="hari-wrap reveal">
+      <span class="hari-lbl">Hari-Hari Suci Utama</span>
+      <div class="pills">
+        <div class="pill">Purnama</div>
+        <div class="pill">Tilem</div>
+        <div class="pill">Galungan</div>
+        <div class="pill">Kuningan</div>
+        <div class="pill">Nyepi</div>
+        <div class="pill">Saraswati</div>
+      </div>
+    </div>
+    <div class="cards-grid">
+      <div class="glow-card reveal">
+        <div class="c-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <h4>Persembahyangan Harian</h4>
+        <p>Setiap fajar dan senja, pemangku memimpin persembahyangan rutin yang menjaga kesucian pura sepanjang hari.</p>
+      </div>
+      <div class="glow-card reveal">
+        <div class="c-icon"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+        <h4>Pujawali Pura</h4>
+        <p>Perayaan odalan tahunan berlangsung selama beberapa hari dengan rangkaian upacara, tari-tarian sakral, dan persembahan agung.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB: LOKASI -->
+  <section class="tab-section" id="tab-lokasi">
+    <div class="sec-header reveal">
+      <div class="sec-kicker">Panduan Kunjungan</div>
+      <h2 class="sec-h2">Temukan <em>Jalannya</em></h2>
+      <div class="gold-bar"></div>
+    </div>
+    <div class="prose reveal">
+      <p>Pura Agung Jagatnatha berlokasi strategis di pusat kota Denpasar, bersebelahan dengan <strong>Museum Bali</strong> dan <strong>Lapangan Puputan Badung</strong>. Mudah dijangkau dari berbagai penjuru kota.</p>
+    </div>
+    <div class="loc-card reveal">
+      <div class="loc-pin"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+      <div>
+        <h4> Jl. Mayor Wisnu, Dangin Puri, Kec. Denpasar Timur, Kota Denpasar, Bali (bersebelahan dengan Museum Bali).</h4>
+        <p>Pusat Kota Denpasar, Bali · Buka setiap hari · Berpakaian sopan & adat<br>Jam kunjungan: 07.00 – 18.00 WITA</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB: OUR TEAM + VIDEO -->
+  <section class="tab-section" id="tab-tim">
+    <div class="sec-header reveal">
+      <div class="sec-kicker">Kreator Konten</div>
+      <h2 class="sec-h2">Our <em>Team</em></h2>
+      <div class="gold-bar"></div>
+    </div>
+
+    <div class="team-quote reveal">
+      <p>"Kami hadir membawa warisan suci ini ke hadapan dunia — melalui karya, dedikasi, dan cinta pada budaya Bali."</p>
+    </div>
+
+    <!-- TEAM MEMBERS -->
+    <div class="team-list">
+      <div class="team-card">
+        <div class="av-ring">
+          <div class="av-inner">
+            <img src="krisna.jpg" alt="krisna" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <span class="av-fallback" style="display:none">KT</span>
+          </div>
+        </div>
+        <div class="ti">
+          <h4>I Made Krisna Arimbawa 17</h4>
+          <span class="ti-role">Ketua kelompok</span>
+          <p class="ti-desc">Memimpin dari pengambilan dokumentasi & webdevelopment</p>
+        </div>
+        <div class="tc-num">01</div>
+      </div>
+      <div class="team-card">
+        <div class="av-ring">
+          <div class="av-inner">
+            <img src="danan.jpeg" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <span class="av-fallback" style="display:none">A2</span>
+          </div>
+        </div>
+        <div class="ti">
+          <h4>I Made Amertha Danan Jaya 15</h4>
+          <span class="ti-role">Wakil Ketua</span>
+          <p class="ti-desc">Pewawancara & webdevelopment</p>
+        </div>
+        <div class="tc-num">02</div>
+      </div>
+      <div class="team-card">
+        <div class="av-ring">
+          <div class="av-inner">
+            <img src="denny.jpeg" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <span class="av-fallback" style="display:none">A3</span>
+          </div>
+        </div>
+        <div class="ti">
+          <h4>Putu Denny Candra Winata 33</h4>
+          <span class="ti-role">Anggota 1</span>
+          <p class="ti-desc">Pendeskripsi isi video (subtitle)</p>
+        </div>
+        <div class="tc-num">03</div>
+      </div>
+      <div class="team-card">
+        <div class="av-ring">
+          <div class="av-inner">
+            <img src="adi.jpg" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <span class="av-fallback" style="display:none">A4</span>
+          </div>
+        </div>
+        <div class="ti">
+          <h4>Komang Adi Sanjaya 25</h4>
+          <span class="ti-role">Anggota 2</span>
+          <p class="ti-desc">Video editor</p>
+        </div>
+        <div class="tc-num">04</div>
+      </div>
+    </div>
+
+    <!-- VIDEO SECTION -->
+    <div class="video-section-wrap reveal">
+      <div class="video-section-header">
+        <span class="vs-kicker">✦ &nbsp; Video Tim &nbsp; ✦</span>
+      </div>
+
+      <!-- Featured Video Player -->
+      <div class="video-featured" id="featuredPlayer">
+
+        <!-- Video element -->
+        <video id="mainVideo" preload="metadata">
+          <source src="agama hindu.mp4" type="video/mp4">
+        </video>
+
+        <!-- Info overlay (pointer-events:none — tidak menghalangi klik) -->
+        <div class="video-overlay">
+          <div class="vo-top">
+            <div class="vo-badge">
+              <div class="vo-badge-dot"></div>
+              <span class="vo-badge-txt">Team Video</span>
+            </div>
+          </div>
+          <div class="vo-bottom">
+            <div class="vo-info">
+              <h4 id="featuredTitle">Video Tim Kami</h4>
+              <p id="featuredDesc">Dokumentasi perjalanan &amp; karya kelompok</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FIX: Play button — elemen terpisah dari overlay, punya pointer-events sendiri -->
+        <div class="play-btn-wrap" id="playBtnWrap" onclick="togglePlay()">
+          <div class="play-btn" id="playBtnEl">
+            <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+          </div>
+        </div>
+
+        <!-- Controls bar (z-index tertinggi agar selalu terklik) -->
+        <div class="video-controls">
+          <div class="vc-btn" onclick="togglePlay()" title="Play/Pause">
+            <svg viewBox="0 0 24 24" id="ctrlIcon">
+              <polygon points="5,3 19,12 5,21" fill="var(--sky-bright)" stroke="none"/>
+            </svg>
+          </div>
+
+          <div class="vc-progress-wrap">
+            <div class="vc-progress" id="progressBar" onclick="seekVideo(event)">
+              <div class="vc-progress-fill" id="progressFill"></div>
+            </div>
+            <span class="vc-time" id="timeDisplay">0:00 / 0:00</span>
+          </div>
+
+          <div class="vc-vol">
+            <div class="vc-btn" onclick="toggleMute()" title="Mute">
+              <svg viewBox="0 0 24 24" id="muteIcon">
+                <polygon points="11,5 6,9 2,9 2,15 6,15 11,19" fill="var(--sky-bright)" stroke="none"/>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07" id="volLine" stroke="var(--sky-bright)" stroke-width="1.8" fill="none"/>
+              </svg>
+            </div>
+            <input type="range" class="vc-vol-slider" id="volSlider" min="0" max="1" step="0.05" value="1" oninput="setVolume(this.value)">
+          </div>
+
+          <div class="vc-fs" onclick="goFullscreen()" title="Fullscreen">⛶ FS</div>
+        </div>
+      </div>
+
+      <!-- Thumbnail grid (muncul jika ada lebih dari 1 video diupload) -->
+      <div class="video-thumbs" id="videoThumbs" style="display:none"></div>
+
+    </div><!-- /video-section-wrap -->
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="f-logo-wrap">
+    <div class="f-logo">
+      <img src="TI NI BOSQ.jpg" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+      <span class="f-logo-txt" style="display:none">SMK</span>
+    </div>
+  </div>
+  <p class="f-om">OM Swastyastu</p>
+  <p class="f-shanti">Om Shanti · Shanti · Shanti Om</p>
+  <div class="f-rule"></div>
+  <div class="f-info">
+    <strong>Pura Agung Jagatnatha Denpasar</strong><br>
+    Jl. Mayor Wisnu, Denpasar, Bali<br>
+    Dibuat dengan <span style="color:var(--gold-bright)">♥</span> oleh SMK TI Bali Global Denpasar<br>
+    <em>Karya Siswa X RPL 3</em>
+  </div>
+</footer>
+
+<!-- Hidden file input untuk upload video tambahan -->
+<input type="file" id="videoFileInput" accept="video/*" multiple onchange="handleVideoUpload(event)">
+
+<script>
+// ── Cursor ──
+const cur = document.getElementById('cur');
+const curR = document.getElementById('curR');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cur.style.left = mx + 'px';
+  cur.style.top  = my + 'px';
+});
+(function ring() {
+  rx += (mx - rx) * 0.12;
+  ry += (my - ry) * 0.12;
+  curR.style.left = rx + 'px';
+  curR.style.top  = ry + 'px';
+  requestAnimationFrame(ring);
+})();
+
+// ── Floating dots ──
+const gd = document.getElementById('gdots');
+for (let i = 0; i < 18; i++) {
+  const d = document.createElement('div');
+  d.className = 'gdot';
+  const s = Math.random() * 4 + 2;
+  d.style.cssText = `width:${s}px;height:${s}px;left:${Math.random()*100}%;animation-duration:${Math.random()*12+8}s;animation-delay:${Math.random()*10}s`;
+  gd.appendChild(d);
+}
+
+// ── Particles canvas ──
+const cv = document.getElementById('particles');
+const ctx = cv.getContext('2d');
+let W, H, pts = [];
+function rsz() {
+  W = cv.width  = window.innerWidth;
+  H = cv.height = window.innerHeight;
+  pts = Array.from({ length: 55 }, () => ({
+    x: Math.random() * W, y: Math.random() * H,
+    vx: (Math.random() - .5) * .22,
+    vy: (Math.random() - .5) * .22,
+    r: Math.random() * 1.5 + .5
+  }));
+}
+rsz();
+window.addEventListener('resize', rsz);
+function drawPts() {
+  ctx.clearRect(0, 0, W, H);
+  pts.forEach(p => {
+    p.x += p.vx; p.y += p.vy;
+    if (p.x < 0 || p.x > W) p.vx *= -1;
+    if (p.y < 0 || p.y > H) p.vy *= -1;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(74,159,212,0.35)';
+    ctx.fill();
+  });
+  requestAnimationFrame(drawPts);
+}
+drawPts();
+
+// ── Nav tabs ──
+const navItems    = document.querySelectorAll('.nav-item');
+const tabSections = document.querySelectorAll('.tab-section');
+navItems.forEach(n => n.addEventListener('click', () => {
+  navItems.forEach(x    => x.classList.remove('active'));
+  tabSections.forEach(x => x.classList.remove('active'));
+  n.classList.add('active');
+  document.getElementById('tab-' + n.dataset.tab).classList.add('active');
+  triggerReveal();
+}));
+
+// ── Reveal on scroll / tab switch ──
+function triggerReveal() {
+  document.querySelectorAll('.reveal,.reveal-l').forEach(el => {
+    const r = el.getBoundingClientRect();
+    if (r.top < window.innerHeight - 60) el.classList.add('visible');
+  });
+}
+window.addEventListener('scroll', triggerReveal);
+setTimeout(triggerReveal, 100);
+
+// ── Gold bar re-trigger ──
+document.querySelectorAll('.gold-bar').forEach(b => {
+  b.style.animation = 'none';
+  void b.offsetWidth;
+  b.style.animation = '';
+});
+
+// ══════════════════════════════════════════
+// VIDEO PLAYER — FIXED
+// ══════════════════════════════════════════
+
+const mainVideo   = document.getElementById('mainVideo');
+const player      = document.getElementById('featuredPlayer');
+const progressFill = document.getElementById('progressFill');
+const timeDisplay = document.getElementById('timeDisplay');
+const ctrlIcon    = document.getElementById('ctrlIcon');
+const volLine     = document.getElementById('volLine');
+const playBtnWrap = document.getElementById('playBtnWrap');
+
+// SVG inner HTML untuk ikon play dan pause
+const PLAY_SVG  = `<polygon points="5,3 19,12 5,21" fill="var(--sky-bright)" stroke="none"/>`;
+const PAUSE_SVG = `<rect x="6" y="4" width="4" height="16" fill="var(--sky-bright)"/><rect x="14" y="4" width="4" height="16" fill="var(--sky-bright)"/>`;
+
+// SVG ikon play button besar (di tengah video)
+const PLAY_BIG_SVG  = `<svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>`;
+const PAUSE_BIG_SVG = `<svg viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>`;
+
+function fmtTime(s) {
+  if (isNaN(s) || !isFinite(s)) return '0:00';
+  const m   = Math.floor(s / 60);
+  const sec = Math.floor(s % 60);
+  return m + ':' + (sec < 10 ? '0' : '') + sec;
+}
+
+// ── FIX: Cek apakah video punya src yang valid ──
+function videoHasSrc() {
+  // Cek src langsung pada elemen video
+  if (mainVideo.src && mainVideo.src !== '' && mainVideo.src !== window.location.href) return true;
+  // Cek dari <source> child
+  const sourceEl = mainVideo.querySelector('source');
+  if (sourceEl && sourceEl.src && sourceEl.src !== '' && sourceEl.src !== window.location.href) return true;
+  return false;
+}
+
+// Update progress bar saat video berjalan
+mainVideo.addEventListener('timeupdate', () => {
+  if (!mainVideo.duration || isNaN(mainVideo.duration)) return;
+  const pct = (mainVideo.currentTime / mainVideo.duration) * 100;
+  progressFill.style.width = pct + '%';
+  timeDisplay.textContent  = fmtTime(mainVideo.currentTime) + ' / ' + fmtTime(mainVideo.duration);
+});
+
+// Reset UI saat video selesai
+mainVideo.addEventListener('ended', () => {
+  player.classList.remove('playing');
+  ctrlIcon.innerHTML = PLAY_SVG;
+  document.getElementById('playBtnEl').innerHTML = PLAY_BIG_SVG;
+});
+
+// Set durasi saat metadata video sudah dimuat
+mainVideo.addEventListener('loadedmetadata', () => {
+  timeDisplay.textContent = '0:00 / ' + fmtTime(mainVideo.duration);
+});
+
+// ── FIX: togglePlay — logika bersih, tidak salah cek src ──
+function togglePlay() {
+  if (!videoHasSrc()) {
+    // Tidak ada video → buka file picker
+    document.getElementById('videoFileInput').click();
+    return;
+  }
+
+  if (mainVideo.paused) {
+    // Mulai putar
+    const playPromise = mainVideo.play();
+    if (playPromise !== undefined) {
+      playPromise.then(() => {
+        player.classList.add('playing');
+        ctrlIcon.innerHTML = PAUSE_SVG;
+        document.getElementById('playBtnEl').innerHTML = PAUSE_BIG_SVG;
+      }).catch(err => {
+        // Autoplay dibatasi browser — abaikan, user sudah klik jadi harusnya oke
+        console.warn('Play error:', err);
+      });
+    } else {
+      player.classList.add('playing');
+      ctrlIcon.innerHTML = PAUSE_SVG;
+      document.getElementById('playBtnEl').innerHTML = PAUSE_BIG_SVG;
+    }
+  } else {
+    // Pause
+    mainVideo.pause();
+    player.classList.remove('playing');
+    ctrlIcon.innerHTML = PLAY_SVG;
+    document.getElementById('playBtnEl').innerHTML = PLAY_BIG_SVG;
+  }
+}
+
+// Klik pada video element juga toggle play
+mainVideo.addEventListener('click', togglePlay);
+
+// ── Seek (klik pada progress bar) ──
+function seekVideo(e) {
+  if (!mainVideo.duration || isNaN(mainVideo.duration)) return;
+  const bar  = document.getElementById('progressBar');
+  const rect = bar.getBoundingClientRect();
+  const pct  = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+  mainVideo.currentTime = pct * mainVideo.duration;
+}
+
+// ── Volume ──
+function setVolume(v) {
+  mainVideo.volume = parseFloat(v);
+  mainVideo.muted  = (parseFloat(v) === 0);
+  updateMuteIcon();
+}
+
+function toggleMute() {
+  mainVideo.muted = !mainVideo.muted;
+  document.getElementById('volSlider').value = mainVideo.muted ? 0 : mainVideo.volume;
+  updateMuteIcon();
+}
+
+function updateMuteIcon() {
+  volLine.style.display = (mainVideo.muted || mainVideo.volume === 0) ? 'none' : '';
+}
+
+// ── Fullscreen ──
+function goFullscreen() {
+  if      (player.requestFullscreen)       player.requestFullscreen();
+  else if (player.webkitRequestFullscreen) player.webkitRequestFullscreen();
+  else if (mainVideo.requestFullscreen)    mainVideo.requestFullscreen();
+}
+
+// ── Upload video dari file ──
+let videoFiles = [];
+
+function handleVideoUpload(e) {
+  const files = Array.from(e.target.files);
+  if (!files.length) return;
+
+  // Muat file pertama ke player utama
+  const firstFile = files[0];
+  const url = URL.createObjectURL(firstFile);
+
+  mainVideo.src = url;
+  mainVideo.load();
+
+  document.getElementById('featuredTitle').textContent = firstFile.name.replace(/\.[^.]+$/, '');
+  document.getElementById('featuredDesc').textContent  =
+    fmtSize(firstFile.size) + ' · ' + (firstFile.type.split('/')[1] || 'video').toUpperCase();
+
+  // Reset state player
+  player.classList.remove('playing');
+  ctrlIcon.innerHTML = PLAY_SVG;
+  document.getElementById('playBtnEl').innerHTML = PLAY_BIG_SVG;
+  progressFill.style.width = '0%';
+
+  // Jika lebih dari 1 file → tampilkan grid thumbnail
+  if (files.length > 1) {
+    const thumbsWrap = document.getElementById('videoThumbs');
+    thumbsWrap.innerHTML = '';
+    thumbsWrap.style.display = 'grid';
+
+    files.forEach((f) => {
+      const fu  = URL.createObjectURL(f);
+      const div = document.createElement('div');
+      div.className = 'vthumb';
+      div.innerHTML = `
+        <video src="${fu}" preload="metadata" muted></video>
+        <div class="vthumb-ov">
+          <div class="vthumb-play">
+            <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+          </div>
+        </div>
+        <div class="vthumb-label">${f.name.replace(/\.[^.]+$/, '').slice(0, 22)}</div>
+      `;
+      div.addEventListener('click', () => {
+        mainVideo.src = fu;
+        mainVideo.load();
+        document.getElementById('featuredTitle').textContent = f.name.replace(/\.[^.]+$/, '');
+        document.getElementById('featuredDesc').textContent  =
+          fmtSize(f.size) + ' · ' + (f.type.split('/')[1] || 'video').toUpperCase();
+        player.classList.remove('playing');
+        ctrlIcon.innerHTML = PLAY_SVG;
+        document.getElementById('playBtnEl').innerHTML = PLAY_BIG_SVG;
+        progressFill.style.width = '0%';
+        timeDisplay.textContent  = '0:00 / 0:00';
+      });
+      thumbsWrap.appendChild(div);
+    });
+  }
+
+  videoFiles = files;
+}
+
+function fmtSize(bytes) {
+  if (bytes > 1048576) return (bytes / 1048576).toFixed(1) + ' MB';
+  return (bytes / 1024).toFixed(0) + ' KB';
+}
+</script>
+</body>
+</html>
